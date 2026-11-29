@@ -7,7 +7,7 @@ const { TELEGRAM_URL } = CONFIG;
 // Set CALL_URL in config.js (Calendly, Cal.com...) to show the "Book a 15 min call" button.
 const CALL_URL = CONFIG.CALL_URL || "";
 const CONTACT_EMAIL = CONFIG.CONTACT_EMAIL || "";
-const NETWORK_URL = CONFIG.NETWORK_URL || "https://discord.gg/AyMx6ejPzQ";
+const NETWORK_URL = CONFIG.NETWORK_URL || "https://t.me/cesarnode";
 
 export default function Home() {
   return (

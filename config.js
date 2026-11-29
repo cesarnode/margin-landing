@@ -20,5 +20,5 @@ export const CALL_URL = "";
 // Email shown under the "DM on Telegram" buttons. Leave empty to hide it.
 export const CONTACT_EMAIL = "contact@getmargin.fun";
 
-// Discord invite for page owners (footer link).
-export const NETWORK_URL = "https://discord.gg/AyMx6ejPzQ";
+// Where page owners apply ("Join the network" links in the top banner and footer).
+export const NETWORK_URL = "https://t.me/cesarnode";
