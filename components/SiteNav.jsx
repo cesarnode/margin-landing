@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import ContactButton from "@/components/ContactButton";
 
 const NAV_H = 72;
 
@@ -40,7 +41,7 @@ export default function SiteNav({ ctaUrl }) {
           <a href="#pricing" style={{ color: "#FFFFFF" }}>Pricing</a>
           <a href="#faq" style={{ color: "#FFFFFF" }}>FAQ</a>
         </nav>
-        <a href={ctaUrl} target="_blank" rel="noopener noreferrer" style={{ justifySelf: "end", background: "#C4F21E", color: "#111114", borderRadius: "8px", fontWeight: "600", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "34px", padding: "0 14px", fontSize: "14px", lineHeight: "1" }}>Start a campaign</a>
+        <ContactButton style={{ justifySelf: "end", background: "#C4F21E", color: "#111114", borderRadius: "8px", fontWeight: "600", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", height: "34px", padding: "0 14px", fontSize: "14px", lineHeight: "1" }} />
       </div>
     </header>
   );

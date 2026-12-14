@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { TELEGRAM_URL, CONTACT_EMAIL } from "@/config";
+import { TELEGRAM_URL, CAMPAIGN_URL, CONTACT_EMAIL } from "@/config";
 
 function Arrow() {
   return (
@@ -12,7 +12,7 @@ function Arrow() {
 }
 
 // "Contact us" button. Opens a small window to pick Telegram or email.
-export default function ContactButton({ style, label = "Contact us" }) {
+export default function ContactButton({ style, className, label = "Start a campaign" }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -33,7 +33,7 @@ export default function ContactButton({ style, label = "Contact us" }) {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} style={{ border: "none", cursor: "pointer", fontFamily: "inherit", ...style }}>{label}</button>
+      <button type="button" className={className} onClick={() => setOpen(true)} style={{ border: "none", cursor: "pointer", fontFamily: "inherit", ...style }}>{label}</button>
 
       {open && createPortal(
         <div
@@ -69,7 +69,7 @@ export default function ContactButton({ style, label = "Contact us" }) {
               @media (prefers-reduced-motion:reduce){.ct-opt,.ct-arrow,.ct-arrow svg{transition:none}}
             `}</style>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 20 }}>
-              <a className="ct-opt" href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
+              <a className="ct-opt" href={CAMPAIGN_URL || TELEGRAM_URL} target="_blank" rel="noopener noreferrer">
                 <span style={icon("#229ED9")}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M21.9 4.3 18.6 19.9c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>
                 </span>

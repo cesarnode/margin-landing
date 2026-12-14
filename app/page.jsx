@@ -1,4 +1,5 @@
 import ExamplePost from "@/components/ExamplePost";
+import ContactButton from "@/components/ContactButton";
 import HeroBillboard from "@/components/HeroBillboard";
 import SiteNav from "@/components/SiteNav";
 import HowTimeline from "@/components/HowTimeline";
@@ -24,7 +25,7 @@ export default function Home() {
 <div className="hero-copy" style={{ pointerEvents: "auto", maxWidth: "min(680px, var(--bb-room, 680px))", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "20px", textAlign: "left" }}>
 <h1 style={{ margin: "0", fontFamily: "Geist, Inter, sans-serif", fontWeight: "800", fontSize: "clamp(36px, calc(var(--bb-room, 680px) / 8.6), 68px)", lineHeight: "1.02", letterSpacing: "-0.045em", color: "#FFFFFF" }}>Your brand on the pages degens actually read.</h1>
 <p className="hero-sub" style={{ margin: "0", color: "rgba(255,255,255,.78)", fontSize: "18px", maxWidth: "520px" }}>Native sponsored posts on big Instagram meme and news pages. Built for crypto and iGaming brands.</p>
-<a className="hero-cta" href={CAMPAIGN_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#111114", width: "300px", maxWidth: "100%", height: "64px", borderRadius: "12px", fontWeight: "600", fontSize: "19px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", backgroundColor: "#C4F21E", boxShadow: "inset 0 -4px 0 rgba(17,17,20,.22), 0 6px 18px rgba(196,242,30,.18)", marginTop: "12px" }}>Start a campaign</a>
+<ContactButton className="hero-cta" style={{ color: "#111114", width: "300px", maxWidth: "100%", height: "64px", borderRadius: "12px", fontWeight: "600", fontSize: "19px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", backgroundColor: "#C4F21E", boxShadow: "inset 0 -4px 0 rgba(17,17,20,.22), 0 6px 18px rgba(196,242,30,.18)", marginTop: "12px" }} />
 <p className="hero-note" style={{ margin: "0", fontSize: "14px", color: "rgba(255,255,255,0.75)" }}>Your first test: 120k views guaranteed, or we run an extra post free.</p>
 </div>
 </div>
@@ -81,7 +82,7 @@ export default function Home() {
 <div style={{ display: "flex", gap: "10px" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#111114" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: "0", marginTop: "4px" }}><path d="M3 8.4l3 3 7-7" /></svg><span>You approve every post before it goes live</span></div>
 <div style={{ display: "flex", gap: "10px" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#111114" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: "0", marginTop: "4px" }}><path d="M3 8.4l3 3 7-7" /></svg><span>Full report after the campaign</span></div>
 </div>
-<a href={CAMPAIGN_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#111114", padding: "14px 22px", borderRadius: "10px", fontWeight: "600", fontSize: "15px", minHeight: "48px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 0 rgba(255,255,255,.2) inset, 0 2px 6px rgba(17,17,20,.12)", backgroundColor: "#C4F21E", marginTop: "4px" }}>Start a campaign</a>
+<ContactButton style={{ color: "#111114", padding: "14px 22px", borderRadius: "10px", fontWeight: "600", fontSize: "15px", minHeight: "48px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 0 rgba(255,255,255,.2) inset, 0 2px 6px rgba(17,17,20,.12)", backgroundColor: "#C4F21E", marginTop: "4px" }} />
 </div>
 </section>
 
@@ -113,7 +114,7 @@ export default function Home() {
 <div style={{ background: "#111114", borderRadius: "22px", padding: "clamp(48px, 7vw, 80px) 24px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: "18px" }}>
 <h2 style={{ margin: "0", fontFamily: "Geist, Inter, sans-serif", fontWeight: "700", letterSpacing: "-0.035em", fontSize: "clamp(30px, 3.4vw, 42px)", lineHeight: "1.08", color: "#FFFFFF", maxWidth: "640px" }}>Launch your campaign this week.</h2>
 <p style={{ margin: "0", fontSize: "17px", color: "#A3A1A8", maxWidth: "480px" }}>Drop your brand, GEO and budget on Telegram. You talk to the founder, not an account manager.</p>
-<a href={CAMPAIGN_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#111114", padding: "14px 22px", borderRadius: "10px", fontWeight: "600", fontSize: "15px", minHeight: "48px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 0 rgba(255,255,255,.2) inset, 0 2px 6px rgba(17,17,20,.12)", backgroundColor: "#C4F21E", marginTop: "4px" }}>Start a campaign</a>
+<ContactButton style={{ color: "#111114", padding: "14px 22px", borderRadius: "10px", fontWeight: "600", fontSize: "15px", minHeight: "48px", boxSizing: "border-box", display: "inline-flex", alignItems: "center", justifyContent: "center", boxShadow: "0 1px 0 rgba(255,255,255,.2) inset, 0 2px 6px rgba(17,17,20,.12)", backgroundColor: "#C4F21E", marginTop: "4px" }} />
 </div>
 </section>
 
