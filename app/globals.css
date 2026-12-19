@@ -1,7 +1,7 @@
-html{scroll-padding-top:80px;scroll-behavior:smooth}
-.wrap{width:100%;max-width:1456px;margin:0 auto;padding-left:64px;padding-right:64px;box-sizing:border-box}
+html{scroll-padding-top:104px;scroll-behavior:smooth}
+.wrap{width:100%;max-width:1288px;margin:0 auto;padding-left:64px;padding-right:64px;box-sizing:border-box}
 @media (max-width: 920px){.wrap{padding-left:24px !important;padding-right:24px !important}}
-body{margin:0;background:#F6F5F2}
+body{margin:0;background:#FFFFFF;font-family:Inter,system-ui,sans-serif}
 .m a{text-decoration:none}.m a:hover{filter:brightness(1.06)}
 h1,h2,h3,h1 span,h2 span{text-wrap-style:balance}p{text-wrap-style:pretty}
 @media (max-width: 920px){.navlinks{display:none !important}.navbar{grid-template-columns:1fr auto !important}.split{grid-template-columns:1fr !important}.cmp > div{grid-template-columns:1fr !important}.cmp > div > div{border-left:none !important}.cmphead{display:none !important}}
@@ -13,31 +13,70 @@ h1,h2,h3,h1 span,h2 span{text-wrap-style:balance}p{text-wrap-style:pretty}
 .faq summary::-webkit-details-marker{display:none}
 .faq details[open] .plus{transform:rotate(45deg)}
 .faq .plus{transition:transform .2s ease}
-@media (max-width: 920px){.hero-shade{background:linear-gradient(90deg,rgba(17,17,20,.88),rgba(17,17,20,.55)) !important}.hero-copy{max-width:100% !important}}
 @media (max-width: 920px){.edge{padding-left:24px !important;padding-right:24px !important}}
-@media (max-width: 920px){.hero h1{font-size:40px !important}}
 
-/* Banner (36px) + hero fill exactly one screen when the page is at the top. */
-.hero{min-height:calc(100vh - 36px);min-height:calc(100svh - 36px)}
-
-/* Mobile hero: photo block on top, centred text below, fits one screen. */
+/* ---------- Hero (light, centred) ---------- */
+.hero{min-height:calc(100vh - 36px);min-height:calc(100svh - 36px);display:flex;flex-direction:column}
+/* Holo foil: fixed to the bottom of the screen, behind the page. Shows through the hero and the
+   Work section (transparent), then fades out; the sections with a background slide over it. */
+.hero-holo{position:fixed;left:0;right:0;bottom:0;width:100%;height:62vh;height:62svh;display:block;z-index:0;pointer-events:none;transition:opacity .2s linear}
+.m > section,.m > footer{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.hero-holo{display:none}}
+.hero-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:112px 24px 120px}
+.hero-chip{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;border:1px solid #E7E5DF;font-size:14px;color:#4B4B52}
+.hero-chip span{background:#111114;color:#FFFFFF;font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px}
+.hero-h1{margin:26px 0 0;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:clamp(42px,5.4vw,76px);line-height:1.04;letter-spacing:-.045em;max-width:1000px;color:#111114}
+.hero-sub{margin:22px 0 0;font-size:19px;line-height:1.5;color:#4B4B52;max-width:560px}
+.hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.hero-alt{display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:12px;background:#fff;border:1px solid #E4E2DC;box-shadow:0 1px 2px rgba(17,17,20,.06);color:#111114;font-weight:600;letter-spacing:-.01em;font-size:16px;box-sizing:border-box}
+.hero-note{margin:18px 0 0;font-size:14px;color:#6B6A72}
 @media (max-width: 767px){
-  .hero{flex-direction:column !important;align-items:stretch !important;min-height:0 !important}
-  .hero-shade{display:none !important}
-  .hero .wrap{padding-top:0 !important;padding-bottom:28px !important}
-  .hero-copy{align-items:center !important;text-align:center !important;gap:12px !important;max-width:100% !important;margin:0 auto}
-  .hero h1{font-size:34px !important;line-height:1.05 !important}
-  .hero-sub{font-size:15px !important}
-  .hero-cta{width:auto !important;height:48px !important;padding:0 28px !important;font-size:16px !important;margin-top:4px !important}
-  .hero-note{font-size:13px !important}
-}
+  .hero{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+  .hero-in{padding:100px 20px 72px;justify-content:flex-start}
+  .hero-holo{height:48vh;height:48svh}
+  .hero-chip{font-size:13px}
+  .hero-h1{font-size:38px;line-height:1.06}
+  .hero-sub{font-size:16px}
+  .hero-btns{margin-top:24px;flex-direction:column;align-items:stretch;width:100%;max-width:320px}
+  .hero-btns > *{width:100%;justify-content:center}
+  .nav-cta{height:40px !important;padding:0 6px 0 14px !important;font-size:14px !important;gap:8px !important}
+  .nav-cta .ct-chip{width:28px !important;height:28px !important}
+  .nav-logo{height:24px !important}
+      }
 
-/* Mobile hero: light version. */
-@media (max-width: 767px){
-  .hero{background-color:#F6F5F2 !important;color:#111114 !important}
-  .hero h1{color:#111114 !important}
-  .hero-sub{color:#111114 !important}
-  .hero-note{color:#555 !important}
-  .site-nav{background:rgba(246,245,242,.94) !important;box-shadow:none !important}
-  .nav-logo{filter:none !important}
-}
+.nav-pill{padding-left:26px !important;padding-right:8px !important}
+@media (max-width: 920px){.nav-pill{margin-left:12px !important;margin-right:12px !important;width:auto !important;padding-left:18px !important}}
+
+/* Work cards (Fastlane style): white rounded portrait card, title, the post, then the short line */
+.wcard{height:100%;box-sizing:border-box;padding:7px;border-radius:29px;
+  background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(236,234,229,.38));
+  border:1px solid rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:0 0 0 1px rgba(17,17,20,.06),inset 0 1px 0 rgba(255,255,255,.95),0 22px 50px -24px rgba(17,17,20,.28)}
+.wcard-in{height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:16px 16px 18px;background:#fff;border-radius:22px;
+  box-shadow:0 0 0 1px rgba(17,17,20,.05),0 6px 16px -8px rgba(17,17,20,.14)}
+.wcard-t{margin:2px 4px 0;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:22px;letter-spacing:-.03em;line-height:1.1;color:#111114}
+.wcard-post{border-radius:12px;overflow:hidden}
+.wcard-s{margin:0 4px;font-size:15px;line-height:1.45;color:#4B4B52}
+@media (max-width: 920px){.gallery.cards{grid-template-columns:1fr !important;max-width:440px !important;margin:0 auto}}
+
+/* blister hover: light 3D tilt + glossy light band (driven by components/Blister.jsx) */
+.blister{position:relative;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.blister.is-hover{transition:transform .15s ease-out}
+.blister-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .45s ease;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.3) 48%,rgba(255,255,255,.1) 54%,rgba(255,255,255,0) 62%);
+  background-size:260% 260%;background-position:var(--gx,50%) var(--gy,50%)}
+.blister.is-hover .blister-glare{opacity:1}
+@media (prefers-reduced-motion: reduce){.blister{transform:none !important}.blister-glare{display:none}}
+.price-card{width:100%;max-width:560px}
+.price-in{padding:40px;gap:20px}
+@media (max-width: 767px){.price-in{padding:28px 22px}}
+/* "How it works": neutral card, thin holo outline on hover */
+.how-card{position:relative;background:#fff;border:1px solid #ECEAE5;border-radius:22px;box-shadow:0 1px 2px rgba(17,17,20,.04),0 14px 34px -14px rgba(17,17,20,.12)}
+.how-card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s ease;
+  background:linear-gradient(120deg,#F4B6D8,#BCC8FF,#A9EED9,#F6E6A8,#D6B6FF);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (hover: hover){.how-card:hover::before{opacity:1}}
+
+/* very small phones (Galaxy S8 and similar): nav button without the arrow chip */
+@media (max-width: 380px){.nav-cta{padding:0 14px !important}.nav-cta .ct-chip{display:none !important}}
