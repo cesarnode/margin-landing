@@ -10,7 +10,14 @@ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
-vec3 pal(float x){return .5+.5*cos(6.2831*(x+vec3(0.,.33,.67)));}
+// Thermal camera (ironbow) palette: deep purple > violet > magenta > orange > yellow > hot white.
+// x ping-pongs over 0..1 so the colours loop smoothly with no hard jump.
+vec3 pal(float x){x=abs(fract(x*.5)*2.-1.);
+ vec3 c=mix(vec3(.20,.05,.45),vec3(.45,.08,.62),smoothstep(0.,.2,x));
+ c=mix(c,vec3(.80,.12,.55),smoothstep(.2,.4,x));
+ c=mix(c,vec3(.98,.40,.18),smoothstep(.4,.6,x));
+ c=mix(c,vec3(1.,.78,.20),smoothstep(.6,.8,x));
+ return mix(c,vec3(1.,.97,.75),smoothstep(.8,1.,x));}
 void main(){
  vec2 uv=gl_FragCoord.xy/r; vec2 q=(gl_FragCoord.xy-.5*r)/r.y;
  vec2 tilt=(m-.5)*vec2(1.,-1.);
