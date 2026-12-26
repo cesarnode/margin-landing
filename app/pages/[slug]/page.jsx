@@ -19,9 +19,23 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = PAGES[slug];
+  const robots = { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } };
+  if (!p) return { title: "Margin", robots };
+  // Link preview of this page (the image comes from opengraph-image.jsx next to this file)
+  const title = `@${p.handle} | Margin media kit`;
+  const description = [
+    `${fmtK(p.views30d)} views in 30 days`,
+    `${fmtK(p.reached30d)} accounts reached`,
+    `${Math.round(p.menPct)}% men`,
+    ...(() => { const us = p.countries.find((c) => c.label === "United States"); return us ? [`${Math.round(us.pct)}% US`] : []; })(),
+  ].join(" · ");
   return {
-    title: p ? `@${p.handle} | Margin media kit` : "Margin",
-    robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+    title,
+    description,
+    robots,
+    alternates: { canonical: null },
+    openGraph: { type: "website", siteName: "Margin", url: `/pages/${slug}`, title, description },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
