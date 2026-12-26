@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 // A heading whose words light up one by one as you scroll (grey → full colour), like Fastlane.
 // Words listed in `underline` get an underline once lit.
 // `progress` (0 to 1) can be given by a parent; otherwise it follows the heading's position on screen.
-export default function ScrollWords({ text, as: Tag = "h2", style, progress, underline = [], dim = "#CFCDC7" }) {
+export default function ScrollWords({ text, as: Tag = "h2", style, progress, underline = [], dim = "var(--dim, #CFCDC7)" }) {
   const ref = useRef(null);
   const [own, setOwn] = useState(1);
   const [motion, setMotion] = useState(false);
@@ -49,7 +49,7 @@ export default function ScrollWords({ text, as: Tag = "h2", style, progress, und
         return (
           <span key={i} aria-hidden="true"><span style={{
             color: on ? undefined : dim, transition: "color .3s ease, background-size .5s ease",
-            backgroundImage: marks.includes(clean(w)) ? "linear-gradient(#111114, #111114)" : undefined,
+            backgroundImage: marks.includes(clean(w)) ? "linear-gradient(var(--ink, #111114), var(--ink, #111114))" : undefined,
             backgroundRepeat: "no-repeat", backgroundPosition: "0 92%", backgroundSize: mark ? "100% .07em" : "0% .07em",
           }}>{w}</span>{i < words.length - 1 ? " " : ""}</span>
         );

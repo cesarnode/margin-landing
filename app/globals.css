@@ -80,3 +80,53 @@ h1,h2,h3,h1 span,h2 span{text-wrap-style:balance}p{text-wrap-style:pretty}
 
 /* very small phones (Galaxy S8 and similar): nav button without the arrow chip */
 @media (max-width: 380px){.nav-cta{padding:0 14px !important}.nav-cta .ct-chip{display:none !important}}
+
+/* ---------- Dark theme (preview at /dark). Light pages never set data-theme, so nothing below applies to them. ---------- */
+[data-theme="dark"]{
+  --bg:#0B0B0D;--bg-2:#121215;--bg-soft:#0F0F12;--card:#151518;
+  --line:#25252A;--ink:#F3F2EF;--ink-2:#A8A7AF;--ink-3:#85848C;--dim:#34343A;
+  --nav-bg:rgba(21,21,24,.86);--nav-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 24px -10px rgba(0,0,0,.6);
+  --btn-bg:linear-gradient(180deg,#FFFFFF 0%,#E9E8E4 100%);--btn-fg:#111114;--btn-border:1px solid #FFFFFF;
+  --btn-shadow:inset 0 -1px 0 rgba(17,17,20,.08),0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--btn-chip:rgba(17,17,20,.1);
+  --cta-bg:#121215;--cta-line:#25252A;
+  color-scheme:dark}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#0B0B0D}
+[data-theme="dark"] .logo-img,[data-theme="dark"] .nav-logo{filter:invert(1)}
+[data-theme="dark"] .hero-chip{background:#151518;border-color:#25252A;color:#A8A7AF}
+[data-theme="dark"] .hero-chip span{background:#F3F2EF;color:#0B0B0D}
+[data-theme="dark"] .hero-h1{color:#F3F2EF}
+[data-theme="dark"] .hero-sub{color:#A8A7AF}
+[data-theme="dark"] .hero-note{color:#B9B8BF;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+[data-theme="dark"] .hero-alt{background:#151518;border-color:#2C2C32;color:#F3F2EF;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+[data-theme="dark"] .wcard{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-color:rgba(255,255,255,.1);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08),0 22px 50px -24px rgba(0,0,0,.8)}
+[data-theme="dark"] .wcard-in{background:#151518;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 6px 16px -8px rgba(0,0,0,.6)}
+[data-theme="dark"] .wcard-t{color:#F3F2EF}
+[data-theme="dark"] .wcard-s{color:#A8A7AF}
+[data-theme="dark"] .blister-glare{background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.12) 48%,rgba(255,255,255,.04) 54%,rgba(255,255,255,0) 62%);background-size:260% 260%;background-position:var(--gx,50%) var(--gy,50%)}
+[data-theme="dark"] .how-card{background:#151518;border-color:#25252A;box-shadow:0 14px 34px -14px rgba(0,0,0,.7)}
+/* timeline */
+[data-theme="dark"] .tl-track{background:#2A2A30}
+[data-theme="dark"] .tl-fill{background:#F3F2EF}
+[data-theme="dark"] .tl-dot{background:#151518;border-color:#3A3A40}
+[data-theme="dark"] .tl.in .tl-dot,[data-theme="dark"] .tl-step.on .tl-dot{border-color:#F3F2EF;background:#F3F2EF;box-shadow:0 0 0 5px #151518}
+[data-theme="dark"] .tl-dot::after{background:#151518}
+[data-theme="dark"] .tl-live .tl-dot::before{border-color:rgba(243,242,239,.35)}
+[data-theme="dark"] .tl-when{color:#85848C}
+[data-theme="dark"] .tl-live .tl-when{color:#0B0B0D;background:#F3F2EF}
+[data-theme="dark"] .tl-step h3{color:#F3F2EF}
+[data-theme="dark"] .tl-step p{color:#A8A7AF}
+/* contact window (rendered on <body>, themed through <html data-theme>) */
+html[data-theme="dark"] .ct-overlay{background:rgba(11,11,13,.6)}
+html[data-theme="dark"] .ct-card{background:#151518;color:#F3F2EF;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 10px 30px -12px rgba(0,0,0,.7)}
+html[data-theme="dark"] .ct-close,html[data-theme="dark"] .ct-copy{background:#222227;color:#D9D8DC}
+html[data-theme="dark"] .ct-close:hover,html[data-theme="dark"] .ct-copy:hover{background:#2C2C32}
+html[data-theme="dark"] .ct-opt{background:linear-gradient(180deg,#1C1C20,#18181B);color:#F3F2EF;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 6px 16px -10px rgba(0,0,0,.6)}
+html[data-theme="dark"] .ct-opt:hover,html[data-theme="dark"] .ct-opt:focus-visible{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 16px 30px -14px rgba(0,0,0,.8)}
+html[data-theme="dark"] .ct-arrow{background:linear-gradient(180deg,#FFFFFF,#E9E8E4)}
+html[data-theme="dark"] .ct-arrow svg{stroke:#111114}
+html[data-theme="dark"] .ct-ico{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 4px 10px -4px rgba(0,0,0,.6)}
+/* dark: the dot field covers the whole screen behind the hero (light pages keep the bottom band) */
+[data-theme="dark"] .hero-holo{top:0;height:100vh;height:100svh}
+[data-theme="dark"] .how-card::before{background:linear-gradient(120deg,rgba(255,255,255,.55),rgba(255,255,255,.12),rgba(255,255,255,.45))}
+@media (prefers-reduced-motion: reduce){[data-theme="dark"] .ascii-field{display:block}}

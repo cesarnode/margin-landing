@@ -11,14 +11,14 @@ function Arrow() {
   );
 }
 
-const arrowSvg = (color) => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
+const arrowSvg = (color) => <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style={{ stroke: color }} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
 
 // Button look: dark (default) or light, with the arrow in a small round chip on the right.
 const TONES = {
   dark: {
-    background: "linear-gradient(180deg, #2A2A2F 0%, #141417 100%)", color: "#FFFFFF",
-    border: "1px solid #0B0B0D", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14), 0 2px 6px rgba(17,17,20,.18), 0 8px 20px rgba(17,17,20,.14)",
-    chipBg: "rgba(255,255,255,.14)", arrow: "#FFFFFF",
+    background: "var(--btn-bg, linear-gradient(180deg, #2A2A2F 0%, #141417 100%))", color: "var(--btn-fg, #FFFFFF)",
+    border: "var(--btn-border, 1px solid #0B0B0D)", boxShadow: "var(--btn-shadow, inset 0 1px 0 rgba(255,255,255,.14), 0 2px 6px rgba(17,17,20,.18), 0 8px 20px rgba(17,17,20,.14))",
+    chipBg: "var(--btn-chip, rgba(255,255,255,.14))", arrow: "var(--btn-fg, #FFFFFF)",
   },
   light: {
     background: "linear-gradient(180deg, #FFFFFF 0%, #F1F0EC 100%)", color: "#111114",
@@ -100,7 +100,7 @@ export default function ContactButton({ style, className, label = "Start a campa
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
                 <div>
                   <h3 id="contact-title" style={{ margin: 0, fontSize: 24, fontWeight: 600, letterSpacing: "-0.035em", lineHeight: 1.1 }}>Contact us</h3>
-                  <p style={{ margin: "6px 0 0", fontSize: 14, color: "#6B6A72" }}>Pick what works for you. We reply fast.</p>
+                  <p style={{ margin: "6px 0 0", fontSize: 14, color: "var(--ink-3, #6B6A72)" }}>Pick what works for you. We reply fast.</p>
                 </div>
                 <button type="button" className="ct-close" aria-label="Close" onClick={() => setOpen(false)}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -114,7 +114,7 @@ export default function ContactButton({ style, className, label = "Start a campa
                   </span>
                   <span style={{ flex: 1 }}>
                     <span style={{ display: "block", fontWeight: 600, fontSize: 15 }}>Telegram</span>
-                    <span style={{ display: "block", fontSize: 13, color: "#6B6A72" }}>Fastest. DM us directly.</span>
+                    <span style={{ display: "block", fontSize: 13, color: "var(--ink-3, #6B6A72)" }}>Fastest. DM us directly.</span>
                   </span>
                   <Arrow />
                 </a>
@@ -127,7 +127,7 @@ export default function ContactButton({ style, className, label = "Start a campa
                       </span>
                       <span className="ct-mail" style={{ flex: 1, minWidth: 0 }}>
                         <span style={{ display: "block", fontWeight: 600, fontSize: 15 }}>Email</span>
-                        <span style={{ display: "block", fontSize: 13, color: "#6B6A72", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{CONTACT_EMAIL}</span>
+                        <span style={{ display: "block", fontSize: 13, color: "var(--ink-3, #6B6A72)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{CONTACT_EMAIL}</span>
                       </span>
                       <Arrow />
                     </a>

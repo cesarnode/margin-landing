@@ -47,7 +47,7 @@ function useCountUp(ref, motion, deps) {
   return t;
 }
 
-const NUM_STYLE = { fontFamily: "Inter, system-ui, sans-serif", fontWeight: 600, fontSize: "clamp(44px, 5vw, 64px)", letterSpacing: "-0.045em", lineHeight: 1, color: "#111114", fontVariantNumeric: "tabular-nums" };
+const NUM_STYLE = { fontFamily: "Inter, system-ui, sans-serif", fontWeight: 600, fontSize: "clamp(44px, 5vw, 64px)", letterSpacing: "-0.045em", lineHeight: 1, color: "var(--ink, #111114)", fontVariantNumeric: "tabular-nums" };
 const TITLE_STYLE = { margin: 0, fontFamily: "Inter, system-ui, sans-serif", fontWeight: 600, letterSpacing: "-0.035em", fontSize: "clamp(32px, 3.6vw, 46px)", lineHeight: 1.08 };
 
 function Numbers({ t, padding }) {
@@ -56,7 +56,7 @@ function Numbers({ t, padding }) {
       {NUMBERS.map((n) => (
         <div key={n.label}>
           <div style={NUM_STYLE} aria-label={fmt(n, 1)}>{fmt(n, t)}</div>
-          <div style={{ marginTop: "10px", fontSize: "15px", color: "#6B6A72" }}>{n.label}</div>
+          <div style={{ marginTop: "10px", fontSize: "15px", color: "var(--ink-3, #6B6A72)" }}>{n.label}</div>
         </div>
       ))}
     </div>
@@ -72,10 +72,10 @@ function HowHead({ titleP }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 40px" }}>
       <div>
-        <p style={{ margin: "0 0 12px", fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: "12px", letterSpacing: ".08em", textTransform: "uppercase", color: "#6B6A72" }}>How it works</p>
+        <p style={{ margin: "0 0 12px", fontFamily: "'Geist Mono', ui-monospace, monospace", fontSize: "12px", letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink-3, #6B6A72)" }}>How it works</p>
         <ScrollWords text="Live in days." underline={["days"]} style={TITLE_STYLE} progress={titleP} />
       </div>
-      <p style={{ margin: 0, color: "#4B4B52", fontSize: "16px", maxWidth: "380px" }}>From your brief to posts on real pages, with you approving every post before it goes out.</p>
+      <p style={{ margin: 0, color: "var(--ink-2, #4B4B52)", fontSize: "16px", maxWidth: "380px" }}>From your brief to posts on real pages, with you approving every post before it goes out.</p>
     </div>
   );
 }
@@ -118,10 +118,10 @@ export default function StatsStory() {
   if (!pinned) {
     return (
       <>
-        <section ref={numsRef} aria-label="Numbers from our partner pages" style={{ background: "#FFFFFF", color: "#111114", borderTop: "1px solid #EFEDE8", borderBottom: "1px solid #EFEDE8" }}>
+        <section ref={numsRef} aria-label="Numbers from our partner pages" style={{ background: "var(--bg, #FFFFFF)", color: "var(--ink, #111114)", borderTop: "1px solid var(--line, #EFEDE8)", borderBottom: "1px solid var(--line, #EFEDE8)" }}>
           <Numbers t={numT} padding="80px 24px" />
         </section>
-        <section id="how" style={{ background: "#FAFAF8", borderBottom: "1px solid #EFEDE8" }}>
+        <section id="how" style={{ background: "var(--bg-soft, #FAFAF8)", borderBottom: "1px solid var(--line, #EFEDE8)" }}>
           <div style={{ maxWidth: "1160px", margin: "0 auto", padding: "80px 16px 96px" }}>
             <HowCard pad="28px 22px">
               <HowHead />
@@ -139,15 +139,15 @@ export default function StatsStory() {
   const lineP = clamp((p - 0.3) / 0.5);
 
   return (
-    <section ref={ref} aria-label="Numbers and how it works" style={{ position: "relative", height: `calc(${RUN_VH}vh + 100vh)`, background: "#FFFFFF" }}>
+    <section ref={ref} aria-label="Numbers and how it works" style={{ position: "relative", height: `calc(${RUN_VH}vh + 100vh)`, background: "var(--bg, #FFFFFF)" }}>
       <div id="how" aria-hidden="true" style={{ position: "absolute", left: 0, top: `calc(${RUN_VH * 0.92}vh + 80px)`, height: 1, width: 1 }} />
       <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "center", padding: "96px 0 32px", boxSizing: "border-box" }}>
         <div style={{ width: "100%", maxWidth: "1240px", margin: "0 auto", padding: "0 32px", boxSizing: "border-box" }}>
-          <div ref={numsRef} className="nums" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: "1px solid #ECEAE5", borderBottom: "1px solid #ECEAE5" }}>
+          <div ref={numsRef} className="nums" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", borderTop: "1px solid var(--line, #ECEAE5)", borderBottom: "1px solid var(--line, #ECEAE5)" }}>
             {NUMBERS.map((n, i) => (
-              <div key={n.label} style={{ padding: "clamp(20px, 3.4vh, 36px) 24px", borderLeft: i ? "1px solid #ECEAE5" : "none" }}>
+              <div key={n.label} style={{ padding: "clamp(20px, 3.4vh, 36px) 24px", borderLeft: i ? "1px solid var(--line, #ECEAE5)" : "none" }}>
                 <div style={{ ...NUM_STYLE, fontSize: "clamp(40px, 4.4vw, 64px)" }} aria-label={fmt(n, 1)}>{fmt(n, numT)}</div>
-                <div style={{ marginTop: "10px", fontSize: "14px", color: "#6B6A72", whiteSpace: "nowrap" }}>{n.label}</div>
+                <div style={{ marginTop: "10px", fontSize: "14px", color: "var(--ink-3, #6B6A72)", whiteSpace: "nowrap" }}>{n.label}</div>
               </div>
             ))}
           </div>

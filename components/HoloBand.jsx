@@ -39,7 +39,38 @@ void main(){
  alpha*=smoothstep(0.,.08,uv.x)*smoothstep(1.,.92,uv.x)*.9+.1;
  gl_FragColor=vec4(col*alpha,alpha);}`;
 
-export default function HoloBand() {
+// Dark pages: a monochrome dot field instead of the colour foil. Dots on a grid grow and light up
+// along slow flowing shapes (waves + noise), brighter near the mouse, quieter behind the hero text.
+export const FS_DOTS = `precision highp float;
+uniform vec2 r;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+void main(){
+ float cell=clamp(r.x/150.,7.,14.);
+ vec2 g=floor(gl_FragCoord.xy/cell); vec2 f=fract(gl_FragCoord.xy/cell)-.5;
+ vec2 c=(g+.5)*cell; vec2 uv=c/r; vec2 q=(c-.5*r)/r.y;
+ float tt=t*.6;
+ float warp=fbm(q*1.3+vec2(tt*.05,-tt*.04));
+ float w1=sin(q.x*2.6+q.y*1.2+warp*5.+tt*.35);
+ float w2=sin(length(q-vec2(-.75,-.45))*7.5-tt*.7+warp*2.);
+ float w3=sin(length(q-vec2(.85,.35))*6.-tt*.5-warp*2.5);
+ float v=smoothstep(.15,1.,w1*.55+warp*.9)*.9+smoothstep(.55,1.,w2)*.55+smoothstep(.6,1.,w3)*.45;
+ v*=.55+.6*fbm(q*3.+tt*.03);
+ vec2 mu=vec2(m.x,1.-m.y);
+ float md=length((uv-mu)*vec2(r.x/r.y,1.));
+ v+=.55*smoothstep(.28,0.,md);
+ float cen=smoothstep(.16,.72,length(q*vec2(.72,1.15)-vec2(0.,.04)));
+ v*=.1+.9*cen;
+ v*=smoothstep(0.,.12,uv.y)*smoothstep(1.,.86,uv.y);
+ v=clamp(v,0.,1.);
+ float rad=mix(.07,.36,v);
+ float a=smoothstep(rad,rad-.14,length(f))*(.1+.8*v);
+ a=clamp(a,0.,1.)*.85;
+ gl_FragColor=vec4(vec3(a),a);}`;
+
+export default function HoloBand({ dark = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -55,7 +86,7 @@ export default function HoloBand() {
       return s;
     };
     const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, dark ? FS_DOTS : FS));
     gl.linkProgram(pr); gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -108,7 +139,7 @@ export default function HoloBand() {
       window.removeEventListener("scroll", fade);
       window.removeEventListener("resize", fade);
     };
-  }, []);
+  }, [dark]);
 
   return <canvas ref={ref} className="hero-holo" aria-hidden="true" />;
 }

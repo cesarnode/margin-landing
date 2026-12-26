@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { VS, FS } from "@/components/HoloBand";
+import { VS, FS, FS_DOTS } from "@/components/HoloBand";
 
 // The same holographic foil as the hero, but filling a whole box (no wavy edge).
 // Put it as the first child of a box with position: relative and overflow: hidden.
@@ -26,7 +26,9 @@ export default function HoloSurface({ style }) {
       return s;
     };
     const pr = gl.createProgram();
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS_FULL));
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); const dark = !!cv.closest('[data-theme="dark"]');
+    if (dark) { cv.style.filter = "none"; cv.style.transform = "none"; } // crisp dots, no blur
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, dark ? FS_DOTS : FS_FULL));
     gl.linkProgram(pr); gl.useProgram(pr);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
