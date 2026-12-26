@@ -1,12 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Blister from "@/components/Blister";
-import ScrollWords from "@/components/ScrollWords";
-import ContactButton from "@/components/ContactButton";
+import { CAMPAIGN_URL, TELEGRAM_URL } from "@/config";
 import HoloSurface from "@/components/HoloSurface";
 
 // Pricing as a pinned scene (desktop): the screen holds while you scroll, the card rises in,
-// "Tests start at $1k." lights up, and the holo foil glows in behind the card, then fades out.
+// and the holo foil glows in behind the card, then fades out.
 // On mobile / reduced motion: a normal section with the same card.
 const RUN_VH = 110;
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -43,7 +42,6 @@ export default function PricingStory() {
   const card = (titleP) => (
     <Blister as="div" className="wcard price-card">
       <div className="wcard-in price-in">
-          <ScrollWords progress={titleP} text="Tests start at $1k." underline={["$1k"]} style={{ margin: "0", fontFamily: "Inter, system-ui, sans-serif", fontWeight: "600", letterSpacing: "-0.035em", fontSize: "clamp(32px, 3.6vw, 46px)", lineHeight: "1.08" }} />
           <p style={{ margin: "0", fontFamily: "Inter, system-ui, sans-serif", fontWeight: "700", fontSize: "21px", lineHeight: "1.35", letterSpacing: "-0.02em" }}>2 posts, 120k views guaranteed. If we fall short, we run an extra post for free.</p>
           <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "15px" }}>
           <div style={{ display: "flex", gap: "10px" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: "0", marginTop: "4px", stroke: "var(--ink, #111114)" }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.4l3 3 7-7" /></svg><span>Fixed price per post, agreed upfront</span></div>
@@ -51,7 +49,17 @@ export default function PricingStory() {
           <div style={{ display: "flex", gap: "10px" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: "0", marginTop: "4px", stroke: "var(--ink, #111114)" }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.4l3 3 7-7" /></svg><span>You approve every post before it goes live</span></div>
           <div style={{ display: "flex", gap: "10px" }}><svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ flexShrink: "0", marginTop: "4px", stroke: "var(--ink, #111114)" }} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 8.4l3 3 7-7" /></svg><span>Full report after the campaign</span></div>
           </div>
-          <ContactButton style={{ alignSelf: "flex-start" }} />
+          {/* pricing is shared on Telegram, not on the site */}
+          <a href={CAMPAIGN_URL || TELEGRAM_URL} target="_blank" rel="noopener noreferrer"
+            style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 12, height: 52, padding: "0 11px 0 22px", borderRadius: 12, boxSizing: "border-box",
+              fontFamily: "Inter, system-ui, sans-serif", fontWeight: 600, fontSize: 16, letterSpacing: "-0.01em", lineHeight: 1, whiteSpace: "nowrap", textDecoration: "none",
+              background: "var(--btn-bg, linear-gradient(180deg, #2A2A2F 0%, #141417 100%))", color: "var(--btn-fg, #FFFFFF)", border: "var(--btn-border, 1px solid #0B0B0D)",
+              boxShadow: "var(--btn-shadow, inset 0 1px 0 rgba(255,255,255,.14), 0 2px 6px rgba(17,17,20,.18), 0 8px 20px rgba(17,17,20,.14))" }}>
+            Get pricing
+            <span aria-hidden="true" style={{ width: 30, height: 30, borderRadius: 999, display: "inline-flex", alignItems: "center", justifyContent: "center", background: "var(--btn-chip, rgba(255,255,255,.14))" }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style={{ stroke: "var(--btn-fg, #FFFFFF)" }} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </a>
       </div>
     </Blister>
   );
