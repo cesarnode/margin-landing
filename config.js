@@ -41,5 +41,5 @@ export const CALL_URL = "";
 // Email shown under the "DM on Telegram" buttons. Leave empty to hide it.
 export const CONTACT_EMAIL = "contact@getmargin.fun";
 
-// Where page owners apply ("Join the network" links in the top banner and footer).
-export const NETWORK_URL = "https://t.me/cesarnode";
+// Where page owners apply ("Get brand deals" links in the top banner and footer).
+export const NETWORK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe5BvL5oOmLWBKeScvZWKh-3uYTQbP80KdttWoNCEN__0RM7A/viewform";

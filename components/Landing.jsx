@@ -12,7 +12,7 @@ import * as CONFIG from "@/config";
 
 const CAMPAIGN_URL = CONFIG.CAMPAIGN_URL || CONFIG.TELEGRAM_URL;
 const CONTACT_EMAIL = CONFIG.CONTACT_EMAIL || "contact@getmargin.fun";
-const NETWORK_URL = CONFIG.NETWORK_URL || "https://t.me/cesarnode";
+const NETWORK_URL = CONFIG.NETWORK_URL || "https://docs.google.com/forms/d/e/1FAIpQLSe5BvL5oOmLWBKeScvZWKh-3uYTQbP80KdttWoNCEN__0RM7A/viewform";
 
 // Shared landing. theme="dark" renders the dark version (used by /dark).
 export default function Landing({ theme }) {
@@ -20,7 +20,7 @@ export default function Landing({ theme }) {
 <div className="m" data-theme={theme} style={{ background: "var(--bg, #FFFFFF)", color: "var(--ink, #111114)", fontFamily: "Inter, system-ui, sans-serif", fontSize: "16px", lineHeight: "1.55", overflowX: "clip" }}>
 
 <div style={{ background: "var(--bg-2, #F6F5F2)", borderBottom: "1px solid var(--line, #EFEDE8)", color: "var(--ink-2, #4B4B52)", textAlign: "center", height: "36px", padding: "0 16px", display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", fontSize: "13px", lineHeight: "1.2", whiteSpace: "nowrap", overflow: "hidden" }}>
-<a href={NETWORK_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink-2, #4B4B52)" }}>Run a meme or news page? <span style={{ color: "var(--ink, #111114)", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px", textDecorationColor: "var(--ink, #111114)", textDecorationThickness: "1px" }}>Join the network →</span></a>
+<a href={NETWORK_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--ink-2, #4B4B52)" }}>Run a meme or news page? <span style={{ color: "var(--ink, #111114)", fontWeight: "600", textDecoration: "underline", textUnderlineOffset: "3px", textDecorationColor: "var(--ink, #111114)", textDecorationThickness: "1px" }}>Get brand deals →</span></a>
 </div>
 {theme === "dark" ? <AsciiField /> : <HoloBand />}
 <SiteNav ctaUrl={CAMPAIGN_URL} />
@@ -80,7 +80,7 @@ export default function Landing({ theme }) {
 
 <footer style={{ maxWidth: "1160px", margin: "0 auto", paddingLeft: "24px", paddingRight: "24px", paddingTop: "24px", paddingBottom: "40px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "16px", fontSize: "13px", color: "var(--ink-2, #4B4B52)" }}>
 <img className="logo-img" src="/logo.png" alt="Margin" style={{ height: "20px", width: "auto", display: "block" }} />
-<a href={NETWORK_URL} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "500", color: "var(--ink, #111114)" }}>Run a meme or news page? Join the network →</a>
+<a href={NETWORK_URL} target="_blank" rel="noopener noreferrer" style={{ fontWeight: "500", color: "var(--ink, #111114)" }}>Run a meme or news page? Get brand deals →</a>
 <div>18+ · © 2026 getmargin.fun · <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: "var(--ink, #111114)", textDecoration: "underline", textUnderlineOffset: "3px", textDecorationColor: "var(--dim, #CFCDC7)" }}>{CONTACT_EMAIL}</a></div>
 </footer>
 
